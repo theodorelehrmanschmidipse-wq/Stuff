@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard Academy - Ethical Cybersecurity Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ CyberGuard Academy</h1>
+            <p class="tagline">Learn Ethical Cybersecurity Through Interactive Challenges</p>
+        </header>
+
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h2>Welcome, Security Trainee!</h2>
+                <p>Master the art of ethical hacking and cybersecurity defense. Complete challenges to level up your skills!</p>
+                <button class="btn btn-primary" onclick="game.startGame()">Start Training</button>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Level:</span>
+                        <span id="player-level">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Score:</span>
+                        <span id="player-score">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="level-select" class="screen">
+            <h2>Select Your Mission</h2>
+            <div id="levels-container" class="levels-grid"></div>
+            <button class="btn btn-secondary" onclick="game.showMainMenu()">Back to Menu</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button class="btn btn-small" onclick="game.showLevelSelect()">← Back</button>
+                <div class="level-info">
+                    <h3 id="current-level-title"></h3>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="challenge-content" class="challenge-content"></div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <h2 id="result-title"></h2>
+                <p id="result-message"></p>
+                <div id="result-explanation" class="explanation"></div>
+                <div class="result-actions">
+                    <button class="btn btn-primary" onclick="game.nextChallenge()">Continue</button>
+                    <button class="btn btn-secondary" onclick="game.showLevelSelect()">Level Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+
